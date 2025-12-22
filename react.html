@@ -35,12 +35,15 @@
         setIsApplied
       ] = React.useState(false);
 
+      console.log("Hello how are you");
+
       function handleClick(){
         setIsApplied(!isApplied);
       }
 
       const text = isApplied ? 'Aplicado':'Aplicar';
       const buttonClass = isApplied ? 'is-applied' : '';
+      const isAppliedText = isApplied ? 'Sí' : 'No';
 
       return(
         <article
@@ -48,12 +51,11 @@
         >
           <div>
             <h3>{title}</h3>
-            <small>{company} - {location}</small>
+            <small>{company} - {location} - ¿He aplicado? {isAppliedText}</small>
             <p>{description}</p>
           </div>
           <button
-            className={`button-apply-job ${buttonClass}`}
-            disabled={isApplied}
+            className={`button-apply-job `}
             onClick={handleClick}
           >
             {text}
